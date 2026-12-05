@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="page-head"><div><h1>Журнал изменений</h1><p>Действия администратора над заявками и справочниками</p></div></header>
+<section class="panel"><div class="table-wrap">
+<table><thead><tr><th>Время</th><th>Пользователь</th><th>Действие</th><th>Запись</th></tr></thead>
+<tbody>{% for row in page.items %}
+<tr><td>{{ row.event_at.strftime('%d.%m.%Y %H:%M') }}</td><td>{{ row.actor }}</td><td>{{ row.action }}</td><td>{{ row.entity }} №{{ row.entity_id }} · {{ row.title }}</td></tr>
+{% else %}<tr><td class="empty" colspan="4">Изменений пока нет.</td></tr>{% endfor %}</tbody>
+</table></div><div class="pagination"><span>Всего: {{ page.total }}</span><nav aria-label="Страницы журнала">
+{% if page.has_prev %}<a href="{{ url_for('panel.journal',page=page.prev_num) }}">Назад</a>{% endif %}
+{% if page.has_next %}<a href="{{ url_for('panel.journal',page=page.next_num) }}">Далее</a>{% endif %}
+</nav></div></section>
+{% endblock %}

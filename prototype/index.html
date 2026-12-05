@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Трекер заявок · Статический макет</title>
+  <link rel="stylesheet" href="../static/panel.css">
+</head>
+<body><div class="layout">
+<aside class="sidebar">
+  <div class="brand"><span class="mark">▦</span> Трекер заявок</div>
+  <nav aria-label="Основное меню"><a href="#issues" class="on">Заявки</a><a href="#issues">Проекты</a><a href="#issues">Категории</a><a href="#issues">Пользователи</a><a href="#issues">Журнал изменений</a></nav>
+</aside>
+<main class="surface" id="issues">
+<header class="page-head"><div><h1>Заявки</h1><p>Учёт задач и ошибок цифровых продуктов</p></div><button class="button primary" disabled>＋ Новая заявка</button></header>
+<section class="metrics" aria-label="Сводка по статусам">
+<div class="metric"><span><i class="dot new"></i>Новая</span><strong>4</strong></div>
+<div class="metric"><span><i class="dot progress"></i>В работе</span><strong>3</strong></div>
+<div class="metric"><span><i class="dot review"></i>На проверке</span><strong>3</strong></div>
+<div class="metric"><span><i class="dot closed"></i>Закрыта</span><strong>4</strong></div>
+</section>
+<section class="panel">
+  <div class="filters"><label class="search">Поиск по названию<input placeholder="Например, фильтр тем"></label>
+  <label>Статус<select><option>Все статусы</option></select></label><label>Приоритет<select><option>Все приоритеты</option></select></label>
+  <button class="button" disabled>Найти</button></div>
+  <div class="table-wrap"><table><thead><tr><th>Заявка</th><th>Проект</th><th>Категория</th><th>Статус</th><th>Приоритет</th><th>Изменена</th></tr></thead>
+  <tbody>
+  <tr><td><span class="id">#014</span><strong>Не открывается список занятий</strong></td><td>Учебный портал</td><td>Навигация</td><td><span class="pill new">Новая</span></td><td>Высокий</td><td>14.07.2026</td></tr>
+  <tr><td><span class="id">#013</span><strong>Пустой результат поиска без пояснения</strong></td><td>База знаний</td><td>Интерфейс</td><td><span class="pill new">Новая</span></td><td>Обычный</td><td>14.07.2026</td></tr>
+  <tr><td><span class="id">#012</span><strong>Карточка курса обрезает заголовок</strong></td><td>Каталог курсов</td><td>Интерфейс</td><td><span class="pill progress">В работе</span></td><td>Обычный</td><td>14.07.2026</td></tr>
+  <tr><td><span class="id">#011</span><strong>Фильтр тем сбрасывается</strong></td><td>Каталог курсов</td><td>Навигация</td><td><span class="pill new">Новая</span></td><td>Высокий</td><td>14.07.2026</td></tr>
+  </tbody></table></div>
+  <div class="pagination"><span>Статический макет</span></div>
+</section>
+</main></div></body></html>

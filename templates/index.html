@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Заявки · Трекер{% endblock %}
+{% block content %}
+<header class="page-head">
+  <div><h1>Заявки</h1><p>Учёт задач и ошибок цифровых продуктов</p></div>
+  {% if current_user.role == 'admin' %}<a class="button primary" href="{{ url_for('panel.issue_form') }}">＋ Новая заявка</a>{% endif %}
+</header>
+<section class="metrics" aria-label="Сводка по статусам">
+  {% for key, label in statuses.items() %}
+  <a class="metric" href="{{ url_for('panel.index',status=key) }}">
+    <span><i class="dot {{ key }}"></i>{{ label }}</span><strong>{{ counts.get(key,0) }}</strong>
+  </a>
+  {% endfor %}
+</section>
+<section class="panel">
+  <form class="filters" method="get">
+    <label class="search">Поиск по названию<input name="q" value="{{ search }}" placeholder="Например, фильтр тем"></label>
+    <label>Статус<select name="status"><option value="">Все статусы</option>
+      {% for key,label in statuses.items() %}<option value="{{ key }}" {% if status == key %}selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select></label>
+    <label>Приоритет<select name="priority"><option value="">Все приоритеты</option>
+      {% for key,label in priorities.items() %}<option value="{{ key }}" {% if priority == key %}selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select></label>
+    <button class="button" type="submit">Найти</button>
+    {% if search or status or priority %}<a class="reset" href="{{ url_for('panel.index') }}">Сбросить</a>{% endif %}
+  </form>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Заявка</th><th>Проект</th><th>Категория</th><th>Статус</th><th>Приоритет</th><th>Изменена</th></tr></thead>
+    <tbody>
+      {% for issue in page.items %}
+      <tr>
+        <td><span class="id">#{{ '%03d'|format(issue.id) }}</span><a class="issue-link" href="{{ url_for('panel.detail',issue_id=issue.id) }}">{{ issue.title }}</a></td>
+        <td>{{ issue.project.name }}</td><td>{{ issue.category.name }}</td>
+        <td><span class="pill {{ issue.status }}">{{ statuses[issue.status] }}</span></td>
+        <td><span class="priority {{ issue.priority }}">{{ priorities[issue.priority] }}</span></td>
+        <td>{{ issue.updated_at.strftime('%d.%m.%Y') }}</td>
+      </tr>
+      {% else %}<tr><td class="empty" colspan="6">Заявок по этим условиям нет.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <div class="pagination"><span>Найдено: {{ page.total }}</span>
+    {% if page.pages > 1 %}
+    <nav aria-label="Страницы списка">
+      {% for p in page.iter_pages() %}
+        {% if p %}<a class="{{ 'selected' if p == page.page else '' }}" {% if p == page.page %}aria-current="page"{% endif %} href="{{ url_for('panel.index',page=p,q=search,status=status,priority=priority) }}">{{ p }}</a>{% else %}<span>…</span>{% endif %}
+      {% endfor %}
+    </nav>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} · Трекер{% endblock %}
+{% block content %}
+<header class="page-head"><div><a class="back" href="{{ url_for('panel.list_directory',kind=request.view_args.kind) if request.view_args.get('kind') else url_for('panel.index') }}">← К списку</a><h1>{{ title }}</h1></div></header>
+<form class="panel edit-form" method="post" novalidate>
+  {{ form.hidden_tag() }}
+  {% for field in form if field.type not in ['CSRFTokenField','HiddenField'] %}
+    <div class="field">{{ field.label }}
+      {{ field(aria_invalid='true' if field.errors else 'false', aria_describedby=field.id~'-errors' if field.errors else false) }}
+      {% if field.errors %}<div class="field-error" id="{{ field.id }}-errors" role="alert">{{ field.errors|join(' ') }}</div>{% endif %}
+    </div>
+  {% endfor %}
+  {% if request.view_args.get('kind') == 'accounts' and request.view_args.get('record_id') %}
+  <p class="hint">Оставьте пароль пустым, чтобы сохранить текущий.</p>
+  {% endif %}
+  <button class="button primary" type="submit">Сохранить</button>
+</form>
+{% endblock %}

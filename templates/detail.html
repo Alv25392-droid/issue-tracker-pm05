@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ issue.title }} · Трекер{% endblock %}
+{% block content %}
+<header class="page-head">
+  <div><a class="back" href="{{ url_for('panel.index') }}">← Все заявки</a><h1>{{ issue.title }}</h1><p>Заявка №{{ issue.id }} · {{ issue.project.name }}</p></div>
+  {% if current_user.role == 'admin' %}<a class="button primary" href="{{ url_for('panel.issue_form',issue_id=issue.id) }}">Редактировать</a>{% endif %}
+</header>
+<section class="panel detail">
+  <dl><div><dt>Статус</dt><dd><span class="pill {{ issue.status }}">{{ statuses[issue.status] }}</span></dd></div>
+      <div><dt>Категория</dt><dd>{{ issue.category.name }}</dd></div>
+      <div><dt>Приоритет</dt><dd>{{ priorities[issue.priority] }}</dd></div></dl>
+  <h2>Описание</h2><p class="description">{{ issue.description }}</p>
+  {% if issue.project.repository or issue.project.pipeline %}
+  <h2>Ссылки проекта</h2>
+  {% if issue.project.repository %}<a href="{{ issue.project.repository }}" rel="noreferrer">Репозиторий</a>{% endif %}
+  {% if issue.project.pipeline %}<a href="{{ issue.project.pipeline }}" rel="noreferrer">Результаты CI</a>{% endif %}
+  {% endif %}
+  {% if current_user.role == 'admin' %}
+  <details><summary>Удаление заявки</summary><p>Подтвердите удаление заявки №{{ issue.id }}.</p>
+    <form method="post" action="{{ url_for('panel.delete_issue',issue_id=issue.id) }}">{{ form.hidden_tag() }}
+    <button class="button danger" type="submit">Удалить заявку</button></form>
+  </details>
+  {% endif %}
+</section>
+{% endblock %}

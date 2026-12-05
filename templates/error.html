@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} · Трекер{% endblock %}
+{% block content %}
+<section class="panel login-panel"><span class="error-code">{{ code }}</span><h1>{{ title }}</h1><p>{{ detail }}</p>
+<a class="button primary" href="{{ url_for('panel.index') }}">К списку заявок</a></section>
+{% endblock %}

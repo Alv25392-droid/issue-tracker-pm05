@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Трекер заявок{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='panel.css') }}">
+</head>
+<body>
+{% if current_user.is_authenticated %}
+<div class="layout">
+  <aside class="sidebar">
+    <a href="{{ url_for('panel.index') }}" class="brand"><span class="mark" aria-hidden="true">▦</span> Трекер заявок</a>
+    <nav aria-label="Основное меню">
+      <a class="{{ 'on' if request.endpoint in ['panel.index','panel.detail','panel.issue_form'] else '' }}" href="{{ url_for('panel.index') }}">Заявки</a>
+      {% if current_user.role == 'admin' %}
+        {% for key, name in [('projects','Проекты'),('categories','Категории'),('accounts','Пользователи')] %}
+          <a class="{{ 'on' if request.view_args and request.view_args.get('kind') == key else '' }}" href="{{ url_for('panel.list_directory',kind=key) }}">{{ name }}</a>
+        {% endfor %}
+        <a class="{{ 'on' if request.endpoint == 'panel.journal' else '' }}" href="{{ url_for('panel.journal') }}">Журнал изменений</a>
+      {% endif %}
+    </nav>
+    <div class="account">
+      <strong>{{ current_user.username }}</strong>
+      <span>{{ roles[current_user.role] }}</span>
+      <form method="post" action="{{ url_for('auth.logout') }}">{{ action_form.hidden_tag() }}<button type="submit">Выйти</button></form>
+    </div>
+  </aside>
+  <main class="surface" id="main">
+{% else %}
+  <main class="anonymous" id="main">
+{% endif %}
+  {% for category, message in get_flashed_messages(with_categories=true) %}
+  <p class="notice {{ category }}" role="{{ 'alert' if category == 'error' else 'status' }}">{{ message }}</p>
+  {% endfor %}
+  {% block content %}{% endblock %}
+  </main>
+{% if current_user.is_authenticated %}</div>{% endif %}
+</body>
+</html>
